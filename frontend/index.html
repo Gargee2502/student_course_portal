@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration — Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-card">
+
+    <div class="auth-card-header">
+      <h1>Student Portal</h1>
+      <p>Course Registration System</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin"
+              onclick="switchTab('login')">Login</button>
+      <button class="auth-tab" id="tabRegister"
+              onclick="switchTab('register')">Register</button>
+    </div>
+
+    <div class="auth-body">
+
+      <div id="alertBox" style="display:none;"></div>
+
+      <!-- Login Form -->
+      <form class="auth-form active" id="loginForm"
+            onsubmit="doLogin(event)">
+
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" class="form-control"
+                 placeholder="you@example.com" />
+          <span class="error-text" id="loginEmailErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPwd">Password</label>
+          <input type="password" id="loginPwd" class="form-control"
+                 placeholder="Your password" />
+          <span class="error-text" id="loginPwdErr"></span>
+        </div>
+
+        <button type="submit" id="loginBtn"
+                class="btn btn-brown btn-block">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form class="auth-form" id="registerForm"
+            onsubmit="doRegister(event)">
+
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" class="form-control"
+                 placeholder="Your full name" />
+          <span class="error-text" id="regNameErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" class="form-control"
+                 placeholder="you@example.com" />
+          <span class="error-text" id="regEmailErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regPwd">Password</label>
+          <input type="password" id="regPwd" class="form-control"
+                 placeholder="Min 6 characters" />
+          <span class="error-text" id="regPwdErr"></span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label for="regDept">Department</label>
+            <select id="regDept" class="form-control">
+              <option value="General">General</option>
+              <option value="Computer Science">CS</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Mechanical">Mechanical</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regSem">Semester</label>
+            <select id="regSem" class="form-control">
+              <option value="1">Sem 1</option>
+              <option value="2">Sem 2</option>
+              <option value="3">Sem 3</option>
+              <option value="4">Sem 4</option>
+              <option value="5">Sem 5</option>
+              <option value="6">Sem 6</option>
+              <option value="7">Sem 7</option>
+              <option value="8">Sem 8</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" id="registerBtn"
+                class="btn btn-brown btn-block">Create Account</button>
+      </form>
+
+    </div>
+
+    <div class="auth-footer">
+      &copy; 2025 Student Registration System
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

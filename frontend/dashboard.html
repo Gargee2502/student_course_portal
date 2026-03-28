@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Student Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand">
+    StudentPortal
+  </div>
+  <ul class="navbar-nav">
+    <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+    <li><a href="courses.html"   class="nav-link">Courses</a></li>
+  </ul>
+  <div class="nav-user">
+    <div class="nav-avatar" id="navAvatar">?</div>
+    <span class="nav-name" id="navName">...</span>
+    <button class="btn btn-sm btn-yellow" onclick="doLogout()">Logout</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="page-title" id="welcomeMsg">Welcome!</div>
+  <div class="page-subtitle">Your enrollment summary</div>
+
+  <div id="pageAlert" style="display:none;"></div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num" id="statCourses">—</div>
+      <div class="stat-lbl">Enrolled Courses</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" id="statCredits">—</div>
+      <div class="stat-lbl">Total Credits</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" id="statSem">—</div>
+      <div class="stat-lbl">Semester</div>
+    </div>
+  </div>
+
+  <!-- Enrolled Table -->
+    <div class="card">
+      <div class="card-header">
+        <h3>My Enrolled Courses</h3>
+        <a href="courses.html" class="btn btn-brown btn-sm">+ Enroll More</a>
+      </div>
+      <div id="enrolledTable">
+        <div class="spinner-wrap"><div class="spinner"></div><p>Loading...</p></div>
+      </div>
+    </div>
+</div>
+
+<!-- Drop Confirm Modal -->
+<div id="dropOverlay" style="
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.4);
+  z-index:200;
+  align-items:center; justify-content:center;">
+  <div style="background:white; border-radius:12px; padding:1.5rem;
+              width:340px; border:3px solid var(--yellow);">
+    <h3 style="color:var(--brown); margin-bottom:0.75rem;">Drop Course</h3>
+    <p id="dropModalText" style="font-size:0.9rem; color:var(--gray-700);
+       margin-bottom:1.25rem; line-height:1.5;"></p>
+    <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
+      <button class="btn btn-yellow btn-sm" onclick="closeDropModal()">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="confirmDropBtn"
+              onclick="confirmDrop()">Drop Course</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
